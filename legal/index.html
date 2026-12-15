@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="description" content="Download SimRail Rich-Presence, learn how to use it, and contribute to this independent community project.">
+    <title>SimRail Rich-Presence — Independent community project</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #1d1d1f;
+        background: #fff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --muted: #6e6e73;
+        --blue: #06c;
+        --surface: #f5f5f7;
+        --line: #d2d2d7;
+        --text: #1d1d1f;
+        --page: #fff;
+        --topbar: rgb(255 255 255 / 84%);
+        --topbar-border: rgb(0 0 0 / 8%);
+        --nav-text: #424245;
+        --hero-start: #fbfbfd;
+        --hero-end: #f5f5f7;
+        --hero-copy: #515154;
+        --card: rgb(255 255 255 / 82%);
+        --card-border: rgb(255 255 255 / 85%);
+        --step-number: #fff;
+        --requirement: #fff;
+        --contribute: #f5f5f7;
+        --button-hover: #0077ed;
+        --button-secondary-hover: rgb(0 102 204 / 6%);
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --muted: #a1a1a6;
+        --blue: #2997ff;
+        --surface: #1c1c1e;
+        --line: #424245;
+        --text: #f5f5f7;
+        --page: #000;
+        --topbar: rgb(29 29 31 / 84%);
+        --topbar-border: rgb(255 255 255 / 12%);
+        --nav-text: #e5e5ea;
+        --hero-start: #101014;
+        --hero-end: #17171b;
+        --hero-copy: #b7b7bd;
+        --card: rgb(39 39 43 / 88%);
+        --card-border: rgb(255 255 255 / 16%);
+        --step-number: #2c2c30;
+        --requirement: #171719;
+        --contribute: #161619;
+        --button-hover: #54aaff;
+        --button-secondary-hover: rgb(41 151 255 / 12%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--page);
+        color: var(--text);
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #0071e3;
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .topbar {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        border-bottom: 1px solid var(--topbar-border);
+        background: var(--topbar);
+        backdrop-filter: saturate(180%) blur(18px);
+      }
+
+      .nav {
+        display: flex;
+        width: min(100% - 40px, 1040px);
+        min-height: 48px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 auto;
+        gap: 24px;
+      }
+
+      .brand {
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: -.02em;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 12px;
+      }
+
+      .nav-links a {
+        color: var(--nav-text);
+      }
+
+      .nav-links .nav-download {
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--blue);
+        color: white;
+      }
+
+      .theme-toggle {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .theme-toggle:hover {
+        background: var(--line);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 3px solid #0071e3;
+        outline-offset: 3px;
+      }
+
+      .theme-toggle svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .theme-toggle .moon-icon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .sun-icon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .moon-icon {
+        display: block;
+      }
+
+      .hero {
+        overflow: hidden;
+        padding: 88px 24px 80px;
+        background:
+          radial-gradient(ellipse at 50% 100%, rgb(200 220 255 / 65%), transparent 48%),
+          linear-gradient(var(--hero-start), var(--hero-end));
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: .01em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 850px;
+        margin: 0 auto 18px;
+        font-size: clamp(42px, 8vw, 76px);
+        font-weight: 650;
+        letter-spacing: -.065em;
+        line-height: 1.02;
+      }
+
+      .hero-copy {
+        max-width: 650px;
+        margin: 0 auto;
+        color: var(--hero-copy);
+        font-size: clamp(18px, 2.4vw, 23px);
+        letter-spacing: -.025em;
+        line-height: 1.45;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 28px;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border: 1px solid var(--blue);
+        border-radius: 999px;
+        background: var(--blue);
+        color: white;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .button:hover {
+        background: var(--button-hover);
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        border-color: var(--blue);
+        background: transparent;
+        color: var(--blue);
+      }
+
+      .button.secondary:hover {
+        background: var(--button-secondary-hover);
+      }
+
+      .hero-note {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .visual {
+        position: relative;
+        width: min(100%, 640px);
+        height: 245px;
+        margin: 62px auto 0;
+      }
+
+      .visual-glow {
+        position: absolute;
+        inset: 20px 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dceaff, #f1e7ff 55%, #cde9ff);
+        filter: blur(28px);
+      }
+
+      .track {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 380px;
+        height: 170px;
+        border: 3px solid rgb(255 255 255 / 58%);
+        border-radius: 50%;
+        box-shadow: 0 18px 48px rgb(34 79 133 / 12%), inset 0 0 0 1px rgb(125 155 195 / 20%);
+        transform: translate(-50%, -50%) rotate(-12deg);
+      }
+
+      .track::before,
+      .track::after {
+        position: absolute;
+        inset: 13px;
+        border: 1px dashed rgb(95 126 169 / 32%);
+        border-radius: inherit;
+        content: "";
+      }
+
+      .track::after {
+        inset: -18px;
+        border: 1px solid rgb(255 255 255 / 48%);
+      }
+
+      .train-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        width: 210px;
+        min-height: 112px;
+        align-content: center;
+        justify-items: center;
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 20px 50px rgb(31 55 87 / 14%);
+        transform: translate(-50%, -50%);
+        backdrop-filter: blur(16px);
+      }
+
+      .train-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 9px;
+        color: #176bc1;
+      }
+
+      .train-card strong {
+        font-size: 14px;
+        letter-spacing: -.02em;
+      }
+
+      .train-card span {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .section {
+        width: min(100% - 40px, 980px);
+        margin: 0 auto;
+        padding: 84px 0;
+      }
+
+      .section-heading {
+        max-width: 690px;
+        margin: 0 auto 42px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 12px;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 650;
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .download-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        gap: 24px;
+      }
+
+      .download-panel h3 {
+        margin-bottom: 8px;
+        font-size: 21px;
+        letter-spacing: -.03em;
+      }
+
+      .download-panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .step {
+        min-height: 194px;
+        padding: 25px;
+        border-radius: 20px;
+        background: var(--surface);
+      }
+
+      .step-number {
+        display: inline-grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        margin-bottom: 22px;
+        border-radius: 50%;
+        background: var(--step-number);
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .step h3 {
+        margin-bottom: 9px;
+        font-size: 17px;
+        letter-spacing: -.02em;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .requirements {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+      }
+
+      .requirement {
+        padding: 26px;
+        background: var(--requirement);
+      }
+
+      .requirement + .requirement {
+        border-left: 1px solid var(--line);
+      }
+
+      .requirement span {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .requirement strong {
+        font-size: 17px;
+        letter-spacing: -.02em;
+      }
+
+      .platform-note {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .contribute {
+        padding: 64px 32px;
+        border-radius: 28px;
+        background: var(--contribute);
+        text-align: center;
+      }
+
+      .contribute h2 {
+        margin-bottom: 12px;
+        font-size: clamp(30px, 5vw, 44px);
+        font-weight: 650;
+        letter-spacing: -.055em;
+      }
+
+      .contribute > p {
+        max-width: 620px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .contribute-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 25px;
+        gap: 22px;
+        font-size: 15px;
+      }
+
+      .legal {
+        padding: 26px 0 8px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .legal p {
+        margin: 0 0 8px;
+      }
+
+      footer {
+        width: min(100% - 40px, 980px);
+        margin: 0 auto;
+        padding: 22px 0 32px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 680px) {
+        .nav {
+          width: min(100% - 28px, 1040px);
+          gap: 14px;
+        }
+
+        .nav-links {
+          gap: 14px;
+        }
+
+        .nav-links a:not(.nav-download) {
+          display: none;
+        }
+
+        .hero {
+          padding: 70px 20px 62px;
+        }
+
+        .visual {
+          height: 205px;
+          margin-top: 44px;
+        }
+
+        .track {
+          width: min(78vw, 350px);
+          height: 145px;
+        }
+
+        .section {
+          width: min(100% - 32px, 980px);
+          padding: 64px 0;
+        }
+
+        .download-panel {
+          grid-template-columns: 1fr;
+          padding: 24px;
+        }
+
+        .download-panel .button {
+          justify-self: start;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          min-height: 0;
+        }
+
+        .step-number {
+          margin-bottom: 15px;
+        }
+
+        .requirements {
+          grid-template-columns: 1fr;
+        }
+
+        .requirement + .requirement {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+
+        .contribute {
+          padding: 44px 22px;
+        }
+
+        footer {
+          width: min(100% - 32px, 980px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">SimRail Rich-Presence</a>
+        <div class="nav-links">
+          <a href="#how-to">How it works</a>
+          <a href="#contribute">Contribute</a>
+          <a class="nav-download" href="#download">Download</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">A small companion for your next journey.</p>
+        <h1 id="hero-title">Bring your SimRail journey to Discord.</h1>
+        <p class="hero-copy">Show your current train or dispatcher post on your Discord profile with a lightweight Windows app.</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">Download status</a>
+          <a class="button secondary" href="#how-to">See how it works</a>
+        </div>
+        <p class="hero-note">For Windows 11 · Discord desktop and SimRail must be running</p>
+        <div class="visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="track"></div>
+          <div class="train-card">
+            <svg class="train-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="8" y="4" width="24" height="27" rx="8" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M12 14h16M13 25h14M14 35l4-4m8 4-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="14" cy="20" r="1.5" fill="currentColor"/>
+              <circle cx="26" cy="20" r="1.5" fill="currentColor"/>
+            </svg>
+            <strong>Your journey, live</strong>
+            <span>Train or dispatcher status</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="download" aria-labelledby="download-title">
+        <div class="section-heading">
+          <h2 id="download-title">The project is still in progress.</h2>
+          <p>A public release is not available yet. Check back for the portable Windows build.</p>
+        </div>
+        <div class="download-panel">
+          <div>
+            <h3>Windows build coming later</h3>
+            <p>The public repository and its Releases page are not available yet. Follow the project for updates, and only download builds from its official project page once published.</p>
+          </div>
+          <a class="button" href="https://github.com/DeadsLights">Follow project updates</a>
+        </div>
+      </section>
+
+      <section class="section" id="how-to" aria-labelledby="how-title">
+        <div class="section-heading">
+          <h2 id="how-title">Up and running in three steps.</h2>
+          <p>The app reads your active SimRail role and shares it through Discord Rich Presence.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <h3>Download</h3>
+            <p>When a public release is available, download its portable <code>.exe</code> and open it on Windows.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <h3>Open both apps</h3>
+            <p>Sign in to Discord desktop and start SimRail. Both need to stay open.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <h3>Start Rich Presence</h3>
+            <p>Click “Launch rich presence”. Use “Test” to preview a fictional dispatcher status.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="requirements-title">
+        <div class="section-heading">
+          <h2 id="requirements-title">Made for Windows.</h2>
+          <p>Current builds are focused on Windows 11 desktop. Other platforms are not supported at this time.</p>
+        </div>
+        <div class="requirements">
+          <div class="requirement">
+            <span>Operating system</span>
+            <strong>Windows 11 · x64</strong>
+          </div>
+          <div class="requirement">
+            <span>Required while using</span>
+            <strong>Discord desktop + SimRail</strong>
+          </div>
+        </div>
+        <p class="platform-note">macOS, Linux and consoles are not currently planned.</p>
+      </section>
+
+      <section class="section" id="contribute" aria-labelledby="contribute-title">
+        <div class="contribute">
+          <h2 id="contribute-title">Help make the next run better.</h2>
+          <p>This project is a work in progress and its public repository is not available yet. For now, share bug reports or suggestions through Discord. Issue and pull-request links can be added when the repository is published.</p>
+          <div class="contribute-links">
+            <a href="https://github.com/DeadsLights">Visit GitHub profile ↗</a>
+            <a href="https://discord.com/users/843009938661048331">Contact DeadsLights ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Project notice">
+        <div class="legal">
+          <p><strong>Independent community project.</strong> SimRail Rich-Presence is not affiliated with, endorsed by, or sponsored by SimRail S.A., Koleje Mazowieckie, PKP, or Discord.</p>
+          <p>All third-party names and trademarks belong to their respective owners. This project is provided as-is and may change at any time.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>SimRail Rich-Presence · An independent project by DeadsLights</p>
+    </footer>
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const themeKey = 'simrail-rich-presence-theme';
+      let savedTheme;
+
+      try {
+        savedTheme = localStorage.getItem(themeKey);
+      } catch (error) {
+        console.warn('Could not read the saved theme preference.', error);
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+        themeColor.content = isDark ? '#000000' : '#f5f5f7';
+      }
+
+      const initialTheme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(initialTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+
+        try {
+          localStorage.setItem(themeKey, nextTheme);
+        } catch (error) {
+          console.warn('Could not save the theme preference.', error);
+        }
+      });
+    </script>
+  </body>
+</html>
