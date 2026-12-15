@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimRail → Discord</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <h1>SimRail → Discord</h1>
+      <p class="hint">You must have <strong>discord</strong> & <strong>SimRail</strong> open to make it work.</p>
+      <p class="hint">The system is very subject to change, stay tuned for more infos! Contact: <strong><a href="https://discord.com/users/843009938661048331" a> DeadsLights</a></strong></p>
+      
+
+      <div class="actions">
+        <button id="start" type="button">🎮 Launch rich presence</button>
+        <button id="test" type="button" class="secondary" title="Lance une gare fictive aléatoire">👾 Test</button>
+        <button id="stop" type="button" class="secondary" disabled>🛑 Stop</button>
+      </div>
+
+      <p id="status" role="status">The window will be <strong>minimised</strong> once you'll start the system.</p>
+      <p class="hint footnote">Close the window or <code>alt/F4</code> to stop the rich presence.</p>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

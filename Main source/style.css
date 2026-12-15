@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  background: #17191f;
+  color: #f3f4f6;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.hint {
+  color: #a7adba;
+  font-size: 13px;
+}
+
+form {
+  margin-top: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #444956;
+  border-radius: 6px;
+  background: #22252d;
+  color: inherit;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: #5865f2;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #383c47;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#status {
+  min-height: 36px;
+  margin-top: 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.footnote {
+  margin-top: 16px;
+}

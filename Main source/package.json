@@ -1,0 +1,44 @@
+{
+  "name": "simrail-discord",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:cli": "node simrail.js",
+    "test": "node --test",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.deadslights.simrailrp",
+    "productName": "SimRail RP",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "config.js",
+      "index.html",
+      "style.css",
+      "simrail.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "artifactName": "SimRail-RP-${version}-portable.${ext}"
+  }
+}
