@@ -1,0 +1,6 @@
+.env
+node_modules/
+dist/
+vercel/
+todo.md
+/archives
