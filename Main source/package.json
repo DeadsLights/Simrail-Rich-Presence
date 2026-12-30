@@ -1,6 +1,6 @@
 {
   "name": "simrail-discord",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -25,13 +25,17 @@
       "main.js",
       "preload.js",
       "renderer.js",
+      "i18n.js",
       "config.js",
       "index.html",
       "style.css",
       "simrail.js",
+      "version.js",
+      "assets/**/*",
       "package.json"
     ],
     "win": {
+      "icon": "assets/icon.ico",
       "target": [
         {
           "target": "portable",
