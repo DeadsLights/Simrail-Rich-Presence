@@ -1,0 +1,8 @@
+<!-- Placeholder icon for the 0.0.1 release card. Replace this file with your final icon later. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SimRail RP icon">
+  <rect width="64" height="64" rx="16" fill="#5865f2"/>
+  <rect x="17" y="10" width="30" height="36" rx="9" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M22 23h20M24 36h16M26 49l5-4m7 4-5-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="24" cy="30" r="2" fill="#fff"/>
+  <circle cx="40" cy="30" r="2" fill="#fff"/>
+</svg>
