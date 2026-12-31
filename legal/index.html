@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f5f7">
-    <meta name="description" content="Download SimRail Rich-Presence, learn how to use it, and contribute to this independent community project.">
+    <link rel="icon" href="/legal/app-icon.svg" type="image/svg+xml">
+    <meta name="description" content="Download SimRail Rich-Presence 0.0.1, learn how the Steam/SimRail/Discord synchronization works, and browse all releases.">
     <title>SimRail Rich-Presence — Independent community project</title>
     <style>
       :root {
@@ -34,6 +35,8 @@
         --contribute: #f5f5f7;
         --button-hover: #0077ed;
         --button-secondary-hover: rgb(0 102 204 / 6%);
+        --badge-bg: rgb(0 102 204 / 10%);
+        --code-bg: rgb(120 130 150 / 12%);
       }
 
       :root[data-theme="dark"] {
@@ -45,7 +48,7 @@
         --text: #f5f5f7;
         --page: #000;
         --topbar: rgb(29 29 31 / 84%);
-        --topbar-border: rgb(255 255 255 / 12%);
+        --topbar-border: rgb(0 0 0 / 12%);
         --nav-text: #e5e5ea;
         --hero-start: #101014;
         --hero-end: #17171b;
@@ -57,6 +60,8 @@
         --contribute: #161619;
         --button-hover: #54aaff;
         --button-secondary-hover: rgb(41 151 255 / 12%);
+        --badge-bg: rgb(41 151 255 / 16%);
+        --code-bg: rgb(255 255 255 / 10%);
       }
 
       * {
@@ -83,10 +88,18 @@
         text-decoration: underline;
       }
 
-      a:focus-visible {
+      a:focus-visible,
+      button:focus-visible {
         outline: 3px solid #0071e3;
         outline-offset: 4px;
         border-radius: 4px;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--code-bg);
+        font-size: .88em;
       }
 
       .topbar {
@@ -119,7 +132,7 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 26px;
+        gap: 20px;
         font-size: 12px;
       }
 
@@ -151,11 +164,6 @@
 
       .theme-toggle:hover {
         background: var(--line);
-      }
-
-      .theme-toggle:focus-visible {
-        outline: 3px solid #0071e3;
-        outline-offset: 3px;
       }
 
       .theme-toggle svg {
@@ -230,6 +238,7 @@
         min-height: 42px;
         align-items: center;
         justify-content: center;
+        gap: 9px;
         padding: 0 20px;
         border: 1px solid var(--blue);
         border-radius: 999px;
@@ -252,6 +261,18 @@
 
       .button.secondary:hover {
         background: var(--button-secondary-hover);
+      }
+
+      .button .button-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+      }
+
+      .button.small {
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 13px;
       }
 
       .hero-note {
@@ -343,7 +364,7 @@
       }
 
       .section-heading {
-        max-width: 690px;
+        max-width: 740px;
         margin: 0 auto 42px;
         text-align: center;
       }
@@ -363,15 +384,32 @@
         line-height: 1.55;
       }
 
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .01em;
+      }
+
       .download-panel {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: auto 1fr auto;
         align-items: center;
         padding: 32px;
         border: 1px solid var(--line);
         border-radius: 24px;
         background: var(--surface);
         gap: 24px;
+      }
+
+      .download-panel img {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
       }
 
       .download-panel h3 {
@@ -385,6 +423,191 @@
         color: var(--muted);
         font-size: 14px;
         line-height: 1.5;
+      }
+
+      .download-meta {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .flow-step {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+      }
+
+      .flow-step .step-number {
+        display: inline-grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        margin-bottom: 16px;
+        border-radius: 50%;
+        background: var(--step-number);
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .flow-step h3 {
+        margin-bottom: 8px;
+        font-size: 16px;
+        letter-spacing: -.02em;
+      }
+
+      .flow-step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .system-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .feature-card {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+      }
+
+      .feature-card .feature-tag {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 10px;
+        font-size: 18px;
+        letter-spacing: -.02em;
+      }
+
+      .feature-card p,
+      .feature-card li {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .feature-card ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+
+      .feature-card li + li {
+        margin-top: 8px;
+      }
+
+      .note-box {
+        margin-top: 20px;
+        padding: 22px 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+      }
+
+      .note-box h3 {
+        margin-bottom: 8px;
+        font-size: 16px;
+      }
+
+      .note-box p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .note-box p + p {
+        margin-top: 10px;
+      }
+
+      .release-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .release-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 16px 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        gap: 16px;
+      }
+
+      .release-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+
+      .release-main h3 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 4px;
+        gap: 10px;
+        font-size: 18px;
+        letter-spacing: -.02em;
+      }
+
+      .release-main p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .release-meta {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        gap: 10px 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .release-action {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .button[aria-disabled="true"] {
+        border-color: var(--line);
+        background: #b7bcc7;
+        color: #fff;
+        opacity: 1;
+        pointer-events: none;
+        cursor: default;
+      }
+
+      :root[data-theme="dark"] .button[aria-disabled="true"] {
+        background: #3a3d45;
+        color: #9a9da6;
       }
 
       .steps {
@@ -472,7 +695,6 @@
       .contribute h2 {
         margin-bottom: 12px;
         font-size: clamp(30px, 5vw, 44px);
-        font-weight: 650;
         letter-spacing: -.055em;
       }
 
@@ -514,6 +736,16 @@
         font-size: 12px;
       }
 
+      footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 860px) {
+        .flow {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
       @media (max-width: 680px) {
         .nav {
           width: min(100% - 28px, 1040px);
@@ -547,16 +779,22 @@
           padding: 64px 0;
         }
 
-        .download-panel {
+        .download-panel,
+        .release-card {
           grid-template-columns: 1fr;
-          padding: 24px;
+          padding: 20px;
         }
 
-        .download-panel .button {
+        .download-panel .button,
+        .release-action {
           justify-self: start;
+          justify-content: flex-start;
         }
 
-        .steps {
+        .flow,
+        .system-grid,
+        .steps,
+        .requirements {
           grid-template-columns: 1fr;
         }
 
@@ -566,10 +804,6 @@
 
         .step-number {
           margin-bottom: 15px;
-        }
-
-        .requirements {
-          grid-template-columns: 1fr;
         }
 
         .requirement + .requirement {
@@ -598,7 +832,9 @@
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="#top">SimRail Rich-Presence</a>
         <div class="nav-links">
-          <a href="#how-to">How it works</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#system">Under the hood</a>
+          <a href="#releases">Releases</a>
           <a href="#contribute">Contribute</a>
           <a class="nav-download" href="#download">Download</a>
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -618,19 +854,19 @@
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow">A small companion for your next journey.</p>
         <h1 id="hero-title">Bring your SimRail journey to Discord.</h1>
-        <p class="hero-copy">Show your current train or dispatcher post on your Discord profile with a lightweight Windows app.</p>
+        <p class="hero-copy">Show your current train or dispatcher post on your Discord profile with a lightweight Windows app that reads your live SimRail activity.</p>
         <div class="hero-actions">
-          <a class="button" href="#download">Download status</a>
-          <a class="button secondary" href="#how-to">See how it works</a>
+          <a class="button" href="#releases">Get version 0.0.1</a>
+          <a class="button secondary" href="#how-it-works">See how it works</a>
         </div>
-        <p class="hero-note">For Windows 11 · Discord desktop and SimRail must be running</p>
+        <p class="hero-note">For Windows 11 · Discord desktop and SimRail must be running · Free &amp; independent community project</p>
         <div class="visual" aria-hidden="true">
           <div class="visual-glow"></div>
           <div class="track"></div>
           <div class="train-card">
             <svg class="train-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <rect x="8" y="4" width="24" height="27" rx="8" stroke="currentColor" stroke-width="2.4"/>
-              <path d="M12 14h16M13 25h14M14 35l4-4m8 4-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M12 14h16M13 25h14M14 35l4-4m8 4-4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
               <circle cx="14" cy="20" r="1.5" fill="currentColor"/>
               <circle cx="26" cy="20" r="1.5" fill="currentColor"/>
             </svg>
@@ -642,42 +878,193 @@
 
       <section class="section" id="download" aria-labelledby="download-title">
         <div class="section-heading">
-          <h2 id="download-title">The project is still in progress.</h2>
-          <p>A public release is not available yet. Check back for the portable Windows build.</p>
+          <h2 id="download-title">Download SimRail Rich-Presence 0.0.1.</h2>
+          <p>First public build for Windows 11 (x64). Launch the portable <code>.exe</code>, open Discord and SimRail, then click “Launch rich presence”.</p>
         </div>
         <div class="download-panel">
+          <img src="/legal/app-icon.svg" alt="SimRail RP application icon" width="64" height="64">
           <div>
-            <h3>Windows build coming later</h3>
-            <p>The public repository and its Releases page are not available yet. Follow the project for updates, and only download builds from its official project page once published.</p>
+            <h3>SimRail RP <span class="badge">0.0.1 · Latest</span></h3>
+            <p>Portable Windows build — no installation required. The app checks for newer versions on startup and directs you here if an update is available.</p>
+            <div class="download-meta">
+              <span>Windows 11 · x64</span>
+              <span>Portable .exe</span>
+              <span>French / English</span>
+            </div>
           </div>
-          <a class="button" href="https://github.com/DeadsLights">Follow project updates</a>
+          <!-- TOOOO RREPALCE -->
+          <a class="button" href="#">
+            <img class="button-icon" src="/legal/app-icon.svg" alt="" aria-hidden="true">
+            Install 0.0.1
+          </a>
         </div>
       </section>
 
-      <section class="section" id="how-to" aria-labelledby="how-title">
+      <section class="section" id="how-it-works" aria-labelledby="how-title">
         <div class="section-heading">
           <h2 id="how-title">Up and running in three steps.</h2>
-          <p>The app reads your active SimRail role and shares it through Discord Rich Presence.</p>
+          <p>The app reads your active SimRail role and shares it through Discord Rich Presence — no manual status editing.</p>
         </div>
         <div class="steps">
           <article class="step">
             <span class="step-number">1</span>
-            <h3>Download</h3>
-            <p>When a public release is available, download its portable <code>.exe</code> and open it on Windows.</p>
+            <h3>Download &amp; launch</h3>
+            <p>Grab the portable <code>.exe</code> from <a href="#releases">Releases</a> and open it on Windows. A small control panel and a tray icon appear.</p>
           </article>
           <article class="step">
             <span class="step-number">2</span>
             <h3>Open both apps</h3>
-            <p>Sign in to Discord desktop and start SimRail. Both need to stay open.</p>
+            <p>Sign in to Discord desktop and Steam, then start SimRail. Discord desktop is required for Rich Presence to be visible to your friends.</p>
           </article>
           <article class="step">
             <span class="step-number">3</span>
             <h3>Start Rich Presence</h3>
-            <p>Click “Launch rich presence”. Use “Test” to preview a fictional dispatcher status.</p>
+            <p>Click “Launch rich presence”. The panel closes to free RAM; use the tray icon to reopen it, switch language, toggle sound effects or stop.</p>
           </article>
         </div>
       </section>
 
+      <section class="section" id="system" aria-labelledby="system-title">
+        <div class="section-heading">
+          <h2 id="system-title">How the system actually works.</h2>
+          <p>A lightweight polling loop connects three pieces: your local Steam session, SimRail's public panel API, and Discord's Rich Presence RPC.</p>
+        </div>
+
+        <div class="flow" aria-label="Synchronization pipeline">
+          <article class="flow-step">
+            <span class="step-number">1</span>
+            <h3>Identify your Steam account</h3>
+            <p>Reads the active Steam user from the Windows registry (or a Steam ID64 / profile URL in CLI mode), then caches the SteamID64 for 5 minutes.</p>
+          </article>
+          <article class="flow-step">
+            <span class="step-number">2</span>
+            <h3>Query SimRail's panel</h3>
+            <p>Requests active servers, then open stations and trains from <code>panel.simrail.eu:8084</code> in batches of 8, checking your last known server first.</p>
+          </article>
+          <article class="flow-step">
+            <span class="step-number">3</span>
+            <h3>Resolve your role</h3>
+            <p>Matches your SteamID64 against dispatcher lists first, then train controllers. Dispatcher posts take priority when both exist.</p>
+          </article>
+          <article class="flow-step">
+            <span class="step-number">4</span>
+            <h3>Publish to Discord</h3>
+            <p>Updates Rich Presence with your post, server, route, elapsed time, images and a link back to this site. Clears the status when you leave.</p>
+          </article>
+        </div>
+
+        <div class="system-grid">
+          <article class="feature-card">
+            <span class="feature-tag">Detection</span>
+            <h3>Steam identity, without credentials</h3>
+            <p>The app never asks for your Steam or SimRail password. In desktop mode it reads only the locally active Steam account ID via <code>HKCU\Software\Valve\Steam\ActiveProcess\ActiveUser</code> and converts it to a SteamID64.</p>
+            <ul>
+              <li>Result cached for 5 minutes to limit system calls.</li>
+              <li>CLI mode (<code>npm run start:cli</code>) also accepts a SteamID64 or a Steam profile URL.</li>
+              <li>If Steam isn't signed in, the status reports it and retries.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag">Live data</span>
+            <h3>Public SimRail panel endpoints</h3>
+            <p>Only public read-only endpoints are used: <code>servers-open</code>, <code>stations-open?serverCode=…</code> and <code>trains-open?serverCode=…</code> on <code>https://panel.simrail.eu:8084/</code>.</p>
+            <ul>
+              <li>Polling every 20 seconds; each request times out after 10 seconds.</li>
+              <li>Active server list and SteamID are cached for 5 minutes.</li>
+              <li>Network errors are shown in the status line and retried automatically.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag">Rich Presence</span>
+            <h3>What your friends see</h3>
+            <p>A dedicated Discord application sends a Rich Presence activity via <code>@xhayper/discord-rpc</code>, with automatic reconnect if Discord restarts.</p>
+            <ul>
+              <li><strong>Dispatcher:</strong> “Dispatcher at {station}” + server name.</li>
+              <li><strong>Driver:</strong> “Driver of {train} {number}” + “{start} → {end} (server)”.</li>
+              <li>Large/small images, hover labels, elapsed-session timer and an “I want this!” button linking to this website.</li>
+              <li>When no post is found, the activity is cleared rather than left stale.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-tag">Desktop app</span>
+            <h3>Comfort, performance &amp; updates</h3>
+            <p>Built with Electron and tuned for low memory: once started, the main window is closed while the tray icon keeps the session alive.</p>
+            <ul>
+              <li><strong>Test mode:</strong> previews a fictional dispatcher post at one of six stations, without calling the SimRail API.</li>
+              <li><strong>Settings:</strong> French/English interface and sound effects (start/stop) toggle, both saved locally in <code>settings.json</code>.</li>
+              <li><strong>Version check:</strong> on launch, the app compares its version against <code>simrail-rp.wispbyte.org/version.json</code>. If outdated, a dialog offers a direct download from this site and blocks the old build.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <h3>Privacy &amp; security</h3>
+          <p>Only the data strictly needed to display your status is read: your local Steam account ID and public SimRail server/station/train listings. No passwords, tokens, or game files are collected or uploaded, and there is no telemetry or account system.</p>
+          <p>The only persistent files are your language and sound preferences in the OS user-data folder. Report a vulnerability privately using our <a href="./SECURITY.md">SECURITY.md</a> policy.</p>
+        </div>
+      </section>
+
+            <section class="section" id="releases" aria-labelledby="releases-title">
+        <div class="section-heading">
+          <h2 id="releases-title">Releases.</h2>
+          <p>All published versions of SimRail Rich-Presence, newest first. The desktop app checks the latest version automatically when it starts.</p>
+        </div>
+        <div class="release-list">
+          <!-- v3 -->
+          <article class="release-card">
+            <img class="release-icon" src="/legal/app-icon.svg" alt="SimRail RP 0.0.3 icon" width="48" height="48">
+            <div class="release-main">
+              <h3>0.0.3 <span class="badge">WIP</span></h3>
+              <p>Work in progress.</p>
+              <div class="release-meta">
+                <span>Windows 11 · x64</span>
+                <span>Portable .exe</span>
+              </div>
+            </div>
+            <div class="release-action">
+              <a class="button small secondary" aria-disabled="true" tabindex="-1">WIP</a>
+            </div>
+          </article>
+
+          <article class="release-card">
+            <img class="release-icon" src="/legal/app-icon.svg" alt="SimRail RP 0.0.2 icon" width="48" height="48">
+            <div class="release-main">
+              <h3>0.0.2 <span class="badge">WIP</span></h3>
+              <p>Work in progress.</p>
+              <div class="release-meta">
+                <span>Windows 11 · x64</span>
+                <span>Portable .exe</span>
+              </div>
+            </div>
+            <div class="release-action">
+              <a class="button small secondary" aria-disabled="true" tabindex="-1">WIP</a>
+            </div>
+          </article>
+
+          <article class="release-card">
+            <img class="release-icon" src="/legal/app-icon.svg" alt="SimRail RP 0.0.1 icon" width="48" height="48">
+            <div class="release-main">
+              <h3>0.0.1 <span class="badge">Latest</span></h3>
+              <p>First public portable build. Dispatcher/driver Rich Presence, test mode, tray, FR/EN, sounds, startup update check.</p>
+              <div class="release-meta">
+                <span>2026-12-31</span>
+                <span>Windows 11 · x64</span>
+                <span>Portable .exe</span>
+              </div>
+            </div>
+            <div class="release-action">
+              <!-- v333. -->
+              <a class="button small" href="https://www.youtube.com/watch?v=QDia3e12czc">
+                <img class="button-icon" src="/legal/app-icon.svg" alt="" aria-hidden="true">
+                Install 0.0.1
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="section" aria-labelledby="requirements-title">
         <div class="section-heading">
           <h2 id="requirements-title">Made for Windows.</h2>
@@ -690,7 +1077,7 @@
           </div>
           <div class="requirement">
             <span>Required while using</span>
-            <strong>Discord desktop + SimRail</strong>
+            <strong>Discord desktop + SimRail + Steam</strong>
           </div>
         </div>
         <p class="platform-note">macOS, Linux and consoles are not currently planned.</p>
@@ -699,10 +1086,12 @@
       <section class="section" id="contribute" aria-labelledby="contribute-title">
         <div class="contribute">
           <h2 id="contribute-title">Help make the next run better.</h2>
-          <p>This project is a work in progress and its public repository is not available yet. For now, share bug reports or suggestions through Discord. Issue and pull-request links can be added when the repository is published.</p>
+          <p>This project is a work in progress. Share bug reports, ideas or translations through Discord or GitHub; security issues should follow our security policy & contributing guidelines.</p>
           <div class="contribute-links">
-            <a href="https://github.com/DeadsLights">Visit GitHub profile ↗</a>
+            <a href="https://github.com/DeadsLights/Simrail-Rich-Presence">Visit GitHub profile ↗</a>
             <a href="https://discord.com/users/843009938661048331">Contact DeadsLights ↗</a>
+            <a href="https://github.com/DeadsLights/Simrail-Rich-Presence/blob/main/SECURITY.md">Security policy ↗</a>
+            <a href="https://github.com/DeadsLights/Simrail-Rich-Presence/blob/main/CONTRIBUTING.md">Contributing guidelines ↗</a>
           </div>
         </div>
       </section>
@@ -716,7 +1105,7 @@
     </main>
 
     <footer>
-      <p>SimRail Rich-Presence · An independent project by DeadsLights</p>
+      <p>SimRail Rich-Presence · An independent project by DeadsLights.</p>
     </footer>
     <script>
       const themeToggle = document.getElementById('theme-toggle');
