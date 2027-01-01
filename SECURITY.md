@@ -40,7 +40,7 @@ SimRail Rich-Presence is a local companion that displays your SimRail role on Di
 - **SimRail data:** performs read-only GET requests to public endpoints on `https://panel.simrail.eu:8084/` (`servers-open`, `stations-open`, `trains-open`) to match that SteamID64 against open dispatcher posts and trains.
 - **Discord:** uses `@xhayper/discord-rpc` with the project's own Discord application ID to set/clear Rich Presence. It does not read messages, friends lists, tokens or any Discord account data.
 - **Local storage:** only `settings.json` in the OS user-data folder (language and sound-effects preference).
-- **Network:** startup version check (`https://simrail-rp.wispbyte.org/version.json`) and the Rich Presence button linking to `https://simrail-rp.vercel.app/`. No telemetry, analytics or tracking.
+- **Network:** startup version check (`https://simrail-rp.wispbyte.org/version.json`) and the Rich Presence button linking to `https://simrail-rp.wispbyte.org/`. No telemetry, analytics or tracking.
 
 The app does **not** store passwords, session cookies, Steam/Discord tokens, or game files, and does **not** inject code into SimRail or Discord.
 
