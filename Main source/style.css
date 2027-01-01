@@ -10,45 +10,133 @@ body {
 }
 
 main {
-  padding: 28px;
+  padding: 24px 28px 26px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .hint {
   color: #a7adba;
   font-size: 13px;
+  line-height: 1.45;
 }
 
-form {
-  margin-top: 24px;
-}
-
-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
+.lang-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #444956;
+  background: #22252d;
+  font-size: 12px;
   font-weight: 600;
 }
 
-input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 10px 12px;
+.lang-toggle:hover {
+  background: #2c303a;
+}
+
+.flag {
+  display: block;
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+.flag-en {
+  display: none;
+}
+
+html[lang="fr"] .flag-fr {
+  display: none;
+}
+
+html[lang="fr"] .flag-en {
+  display: block;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: 1px solid #444956;
   border-radius: 6px;
   background: #22252d;
-  color: inherit;
-  font: inherit;
+  color: #d5d8df;
+}
+
+.icon-button:hover {
+  background: #2c303a;
+}
+
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-button[aria-expanded="true"] {
+  color: #ffffff;
+  border-color: #6f76df;
+  background: #2a2f43;
+}
+
+.settings-panel {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid #3a3f49;
+  border-radius: 8px;
+  background: #1d2028;
+}
+
+.settings-title {
+  margin: 0 0 10px;
+  color: #dfe2e8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.setting-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #5865f2;
+  cursor: pointer;
 }
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 button {
@@ -61,7 +149,8 @@ button {
   cursor: pointer;
 }
 
-button.secondary {
+button.secondary,
+button.lang-toggle {
   background: #383c47;
 }
 
@@ -72,11 +161,11 @@ button:disabled {
 
 #status {
   min-height: 36px;
-  margin-top: 20px;
+  margin-top: 18px;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
 
 .footnote {
-  margin-top: 16px;
+  margin-top: 12px;
 }
