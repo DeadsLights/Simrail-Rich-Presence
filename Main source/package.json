@@ -12,8 +12,18 @@
     "@xhayper/discord-rpc": "^1.5.1"
   },
   "devDependencies": {
-    "electron": "^45.7.0",
+    "electron": "^45.8.3",
     "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "tar": "8.2.4",
+    "app-builder-lib": {
+      "semver": "^7.8.6",
+      "minimatch": "^11.0.33"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.33"
+    }
   },
   "build": {
     "appId": "com.deadslights.simrailrp",
@@ -39,7 +49,9 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
