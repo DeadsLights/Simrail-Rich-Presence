@@ -1,27 +1,62 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SimRail → Discord</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <main>
-      <h1>SimRail → Discord</h1>
-      <p class="hint">You must have <strong>discord</strong> & <strong>SimRail</strong> open to make it work.</p>
-      <p class="hint">The system is very subject to change, stay tuned for more infos! Contact: <strong><a href="https://discord.com/users/843009938661048331" a> DeadsLights</a></strong></p>
-      
+      <header class="header">
+        <h1 data-i18n="app.title">SimRail → Discord</h1>
+        <div class="header-actions">
+          <button id="settings-toggle" class="icon-button" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel" data-i18n-aria-label="ui.settings" data-i18n-title="ui.settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.35 7.35 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94 7.43 7.43 0 0 0 .05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.8a.5.5 0 0 0 .49-.42l.36-2.54c.58-.22 1.13-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button id="language" class="lang-toggle" type="button" aria-label="Switch to French" title="Switch to French">
+            <svg class="flag flag-fr" viewBox="0 0 21 15" aria-hidden="true" focusable="false">
+              <rect width="7" height="15" fill="#002395"/>
+              <rect x="7" width="7" height="15" fill="#ffffff"/>
+              <rect x="14" width="7" height="15" fill="#ed2939"/>
+            </svg>
+            <svg class="flag flag-en" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+              <rect width="60" height="40" fill="#012169"/>
+              <path d="M0 0 60 40M60 0 0 40" stroke="#ffffff" stroke-width="8"/>
+              <path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/>
+              <path d="M30 0v40M0 20h60" stroke="#ffffff" stroke-width="14"/>
+              <path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/>
+            </svg>
+            <span id="lang-label">FR</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="settings-panel" class="settings-panel" hidden>
+        <p class="settings-title" data-i18n="ui.settings">Settings</p>
+        <label class="setting-row" for="sound-enabled">
+          <span data-i18n="ui.soundEffects">Sound effects</span>
+          <input id="sound-enabled" type="checkbox" checked>
+        </label>
+      </section>
+
+      <p class="hint" data-i18n-html="ui.hintRequirements">Keep <strong>Discord</strong> and <strong>Steam</strong> signed in so your SimRail activity can appear on Discord.</p>
+      <p class="hint" data-i18n-html="ui.hintContact">The system is very subject to change, stay tuned for more info! Contact: <strong><a href="https://discord.com/users/843009938661048331" target="_blank" rel="noopener noreferrer">DeadsLights</a></strong></p>
 
       <div class="actions">
-        <button id="start" type="button">🎮 Launch rich presence</button>
-        <button id="test" type="button" class="secondary" title="Lance une gare fictive aléatoire">👾 Test</button>
-        <button id="stop" type="button" class="secondary" disabled>🛑 Stop</button>
+        <button id="start" type="button" data-i18n="ui.start">🎮 Launch rich presence</button>
+        <button id="test" type="button" class="secondary" data-i18n="ui.test" data-i18n-title="ui.testTitle" title="Preview a random fictional station">👾 Test</button>
+        <button id="stop" type="button" class="secondary" disabled data-i18n="ui.stop">🛑 Stop</button>
       </div>
 
-      <p id="status" role="status">The window will be <strong>minimised</strong> once you'll start the system.</p>
-      <p class="hint footnote">Close the window or <code>alt/F4</code> to stop the rich presence.</p>
+      <p id="status" role="status" data-i18n-html="ui.statusInitial">Launch rich presence to show your SimRail activity on Discord. This panel stays open; you can close it to the tray at any time.</p>
+      <p class="hint footnote" data-i18n-html="ui.footnote">Use the tray icon to reopen the panel, control rich presence or quit the app. Closing the panel frees memory while rich presence keeps running.</p>
     </main>
+    <script src="i18n.js"></script>
     <script src="renderer.js"></script>
   </body>
 </html>
